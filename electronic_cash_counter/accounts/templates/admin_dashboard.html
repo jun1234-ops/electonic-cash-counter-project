@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Welcome, Admin</h2>
+    <div style="margin-top: 20px;">
+        <a href="{% url 'add_cashier' %}" class="btn btn-success" style="margin-right: 10px;">Add Cashier</a>
+        <a href="{% url 'cashier_login_details' %}" class="btn btn-info" style="margin-right: 10px;">Cashier Login Details</a>
+        <a href="{% url 'transaction_details' %}" class="btn btn-warning">Transaction Details</a>
+    </div>
+    <div style="margin-top: 30px;">
+        <a href="{% url 'admin_stop_payment_list' %}" style="background-color: #007BFF; color: white; padding: 10px 15px; border-radius: 5px; text-decoration: none;">View Stop Payment Requests</a>
+        <p class="card-text">Review and manage all stop payment requests from users.</p>
+        <a href="{% url 'admin_stop_payment_list' %}" class="btn btn-primary">Manage Stop Payments</a>
+    </div>
+</div>
+{% endblock %}

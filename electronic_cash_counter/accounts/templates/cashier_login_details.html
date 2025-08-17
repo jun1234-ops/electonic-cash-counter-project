@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Cashier Login Details</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Cashier</th>
+                <th>Login Time</th>
+                <th>IP Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for login in logins %}
+            <tr>
+                <td>{{ login.cashier }}</td>
+                <td>{{ login.time }}</td>
+                <td>{{ login.ip }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

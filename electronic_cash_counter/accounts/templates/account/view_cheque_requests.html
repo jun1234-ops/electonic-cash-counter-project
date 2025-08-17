@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Cheque Book Requests</h2>
+  <table>
+    <tr>
+      <th>Account</th><th>Leaves</th><th>Status</th><th>Requested</th><th>Actions</th>
+    </tr>
+    {% for req in requests %}
+      <tr>
+        <td>{{ req.account.account_number }}</td>
+        <td>{{ req.number_of_leaves }}</td>
+        <td>{{ req.status }}</td>
+        <td>{{ req.request_date }}</td>
+        <td>
+          {% if req.status == 'pending' and user.is_superuser %}
+            <a href="{% url 'approve-cheque-book' req.pk %}">Approve</a>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}
